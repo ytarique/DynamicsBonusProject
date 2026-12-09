@@ -1,0 +1,5 @@
+numpy>=1.24
+matplotlib>=3.7
+pillow>=9.5
+# optional, only for src/cad_properties.py:
+# cadquery-ocp

@@ -73,7 +73,7 @@ The single generalized coordinate is the crank angle θ. All constraints are hol
 
 **Source:** ["Four Cylinder Engine on Solidworks"](https://grabcad.com/library/four-cylinder-engine-on-solidworks-1) by Sanisha Prakash, GrabCAD Community Library (uploaded February 16, 2022), used under the GrabCAD Community terms. The original download contains the six parts and the assembly `Assem1.SLDASM`. The part files are renamed Part1–Part6 in this repo; the GrabCAD file names map as follows: Part1 = `1.Piston`, Part2 = `2.Piston ring`, Part3 = `6.Piston Pin`, Part4 = `5.Connecting rod cap`, Part5 = `4.Connecting rod`, Part6 = `3.crank shaft`.
 
-The assembly was assembled and run in SolidWorks 2025 (Student Edition). It contains 6 unique parts and 29 component instances:
+The assembly was opened and run in SolidWorks 2025 (Student Edition). It contains 6 unique parts and 29 component instances:
 
 | Part | Description | Qty | Material (assumed) | Mass each |
 |---|---|---|---|---|
@@ -398,11 +398,11 @@ The sign of the rod's angular velocity (−78.7 deg/s at TDC) also confirms that
 ## 9. Repository structure
 
 ```
-i4-engine-dynamics/
+DynamicsBonusProject/
 ├── README.md                      this report
 ├── requirements.txt
 ├── cad/
-│   ├── solidworks/                native SolidWorks assembly + Part1–Part6
+│   ├── solidworks/                native SolidWorks assembly (Assem1.SLDASM) + Part1–Part6
 │   ├── step/                      STEP exports: Part1–Part6.step, I4_Engine.step (assembly)
 │   └── images/                    screenshots
 ├── data/
@@ -470,23 +470,27 @@ To change the operating speed, edit `rpm` in [`src/engine_params.py`](src/engine
 
 ## 13. AI acknowledgment
 
-This project was completed with the help of Claude, an AI assistant made by Anthropic, in December 2026. To be transparent about who did what:
+AI tools were used throughout this project, as the assignment encourages.
 
-**Done with AI assistance**
+**Tool:** Claude (Claude Opus 5.5) by Anthropic, used through the Claude app in December 2026, with access to my uploaded CAD files and data and to a Python workspace.
 
-- Comparing candidate CAD models, and reading the chosen model's STEP files to extract its dimensions, mass properties and cylinder phasing.
-- Writing the Python code in [`src/`](src/): the kinematics and kinetics model, the self-checks, the figures, the animation and the SolidWorks comparison.
-- Step-by-step guidance for setting up the SolidWorks Motion Analysis.
-- Analysing the exported SolidWorks data, including finding that SolidWorks reports velocity and acceleration as backward differences of its frames.
-- Drafting this README.
+### My role
 
-**My own work**
+I set the direction and made the high-level decisions: the system (a piston engine, focused on piston motion and crankshaft rotation), the CAD model (the four-cylinder GrabCAD assembly), the scope (all four cylinders, which led to the engine-balance analysis), and the validation approach (an independent SolidWorks Motion Analysis, which I set up and ran). I directed Claude through each stage of the work and reviewed its output.
 
+### How I prompted the AI
 
+1. **Planning:** gave Claude the full assignment and my chosen system, and asked for a plan covering the points of interest, the analysis and the deliverables.
+2. **CAD:** provided the CAD files and had Claude extract the geometry, mass properties and cylinder phasing needed for the analysis.
+3. **Code:** directed Claude to write the Python kinematics and kinetics model, the plots and the animation, built on the extracted CAD data.
+4. **Validation:** supplied my SolidWorks Motion Analysis exports and had Claude compare them with the Python model.
+5. **Report:** had Claude draft this README against the assignment guidelines, then edited it and added the author, course and CAD source details.
 
-- Choosing the system and the scope of the project (piston and crankshaft motion in a piston engine).
-- Finding the CAD model, getting the assembly working in SolidWorks, and exporting the STEP files.
-- Setting up and running the SolidWorks Motion Analysis and exporting its results.
-- Reviewing the derivation, code and results against the methods taught in the course.
+### What the AI produced
 
-I am responsible for the content of this report, including any errors.
+- The extraction of dimensions and mass properties from the STEP files.
+- The Python code in [`src/`](src/), including the self-checks.
+- The comparison between the Python model and my SolidWorks results.
+- The first draft of this README.
+
+I reviewed the derivation, code and results against the methods taught in the course, and I am responsible for the content of this report, including any errors.

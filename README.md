@@ -71,7 +71,7 @@ The single generalized coordinate is the crank angle θ. All constraints are hol
 
 ## 2. CAD model
 
-**Source:** [TODO: credit where the CAD model came from: author, website/link, licence.]
+**Source:** ["Four Cylinder Engine on Solidworks"](https://grabcad.com/library/four-cylinder-engine-on-solidworks-1) by Sanisha Prakash, GrabCAD Community Library (uploaded February 16, 2022), used under the GrabCAD Community terms. The original download contains the six parts and the assembly `Assem1.SLDASM`. The part files are renamed Part1–Part6 in this repo; the GrabCAD file names map as follows: Part1 = `1.Piston`, Part2 = `2.Piston ring`, Part3 = `6.Piston Pin`, Part4 = `5.Connecting rod cap`, Part5 = `4.Connecting rod`, Part6 = `3.crank shaft`.
 
 The assembly was assembled and run in SolidWorks 2025 (Student Edition). It contains 6 unique parts and 29 component instances:
 
@@ -355,8 +355,6 @@ The CAD assembly was simulated independently in SolidWorks Motion:
 
 60 RPM was used so that time maps directly to crank angle (θ = 360° × t) with only 360 frames. The exported CSVs are in [`data/solidworks/`](data/solidworks/).
 
-<!-- TODO (optional): add the SolidWorks animation, e.g. results/solidworks_motion.gif, and embed it here. -->
-
 ---
 
 ## 8. Validation
@@ -465,7 +463,7 @@ To change the operating speed, edit `rpm` in [`src/engine_params.py`](src/engine
 ## 12. References and credits
 
 - J. H. Williams Jr., *Fundamentals of Applied Dynamics*, Wiley, 1996. Sections used: 3-3 to 3-5 (plane kinematics of rigid bodies, rotating and intermediate frames), 4-3 (torque and angular momentum), 5-4.2 (degrees of freedom and holonomic constraints), 6-2.3 (Newton–Euler equations), 6-3 (inertia properties and the parallel-axes theorem).
-- CAD model: [TODO: credit the source of the CAD model].
+- S. Prakash, "Four Cylinder Engine on Solidworks," GrabCAD Community Library, 2022. https://grabcad.com/library/four-cylinder-engine-on-solidworks-1
 - Tools: SolidWorks 2025 (Student Edition) with SOLIDWORKS Motion; Python with NumPy and Matplotlib; cadquery-ocp (optional) for reading STEP files.
 
 ---
@@ -484,7 +482,7 @@ This project was completed with the help of Claude, an AI assistant made by Anth
 
 **My own work**
 
-<!-- Edit this list so it accurately describes your own contributions. -->
+
 
 - Choosing the system and the scope of the project (piston and crankshaft motion in a piston engine).
 - Finding the CAD model, getting the assembly working in SolidWorks, and exporting the STEP files.
